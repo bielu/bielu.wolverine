@@ -1,0 +1,36 @@
+*resharper.user
+[Dd]ebug/
+[Rr]elease/
+*.nupkg
+*.snupkg
+packages/
+dist/
+results/
+.vs/
+artifacts/
+TestData/
+logs/
+[Bb]in/
+[Oo]bj/
+*DotSettings*
+*.suo
+*.sln.cache
+_ReSharper.*/
+CommonAssemblyInfo.cs
+*.user
+Gemfile.lock
+.DS_Store
+.idea*
+
+# Changesets tooling
+node_modules/
+
+# Changesets: transient changelog generated for the NuGet placeholder package; its content is
+# folded into the root CHANGELOG.md by scripts/apply-nuget-version.mjs and not committed on its own.
+build/changeset/nuget-suite/CHANGELOG.md
+
+# Test results and coverage reports (coverlet.runsettings collects coverage on every dotnet test)
+[Tt]est[Rr]esult*/
+coverage*.json
+coverage*.xml
+coverage*.info
