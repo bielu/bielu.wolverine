@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <IsAspireHost>true</IsAspireHost>
+    <IsPackable>false</IsPackable>
+    <UserSecretsId>9c7f8a51-5b0b-4f0e-9a43-3c1c2d4c8f61</UserSecretsId>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Aspire.Hosting.AppHost" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Bielu.Wolverine.Aspire.Hosting.Kafka\Bielu.Wolverine.Aspire.Hosting.Kafka.csproj" />
+  </ItemGroup>
+
+</Project>
