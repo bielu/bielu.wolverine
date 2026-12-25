@@ -1,0 +1,83 @@
+#nullable enable
+Bielu.Wolverine.Kafka.Confluent.ConfluentKafkaConfigKeys
+Bielu.Wolverine.Kafka.Confluent.ConfluentKafkaEnvelopeMapper
+Bielu.Wolverine.Kafka.Confluent.ConfluentKafkaEnvelopeMapper.ConfluentKafkaEnvelopeMapper(Wolverine.Configuration.Endpoint! endpoint) -> void
+Bielu.Wolverine.Kafka.Confluent.ConfluentKafkaListenerConfiguration
+Bielu.Wolverine.Kafka.Confluent.ConfluentKafkaListenerConfiguration.ConfigureConsumer(System.Action<System.Collections.Generic.IDictionary<string!, object?>!>! configure) -> Bielu.Wolverine.Kafka.Confluent.ConfluentKafkaListenerConfiguration!
+Bielu.Wolverine.Kafka.Confluent.ConfluentKafkaListenerConfiguration.ConfluentKafkaListenerConfiguration(Bielu.Wolverine.Kafka.Confluent.ConfluentKafkaTopic! endpoint) -> void
+Bielu.Wolverine.Kafka.Confluent.ConfluentKafkaListenerConfiguration.ConsumerGroup(string! groupId) -> Bielu.Wolverine.Kafka.Confluent.ConfluentKafkaListenerConfiguration!
+Bielu.Wolverine.Kafka.Confluent.ConfluentKafkaListenerConfiguration.Partitions(int numberOfPartitions, short? replicationFactor = null) -> Bielu.Wolverine.Kafka.Confluent.ConfluentKafkaListenerConfiguration!
+Bielu.Wolverine.Kafka.Confluent.ConfluentKafkaOutgoingRecord
+Bielu.Wolverine.Kafka.Confluent.ConfluentKafkaOutgoingRecord.AddHeader(string! key, byte[]? value) -> void
+Bielu.Wolverine.Kafka.Confluent.ConfluentKafkaOutgoingRecord.ConfluentKafkaOutgoingRecord() -> void
+Bielu.Wolverine.Kafka.Confluent.ConfluentKafkaOutgoingRecord.Headers.get -> System.Collections.Generic.IList<Confluent.Kafka.Common.Header.IHeader!>!
+Bielu.Wolverine.Kafka.Confluent.ConfluentKafkaOutgoingRecord.Key.get -> string?
+Bielu.Wolverine.Kafka.Confluent.ConfluentKafkaOutgoingRecord.Key.set -> void
+Bielu.Wolverine.Kafka.Confluent.ConfluentKafkaOutgoingRecord.Value.get -> byte[]?
+Bielu.Wolverine.Kafka.Confluent.ConfluentKafkaOutgoingRecord.Value.set -> void
+Bielu.Wolverine.Kafka.Confluent.ConfluentKafkaSubscriberConfiguration
+Bielu.Wolverine.Kafka.Confluent.ConfluentKafkaSubscriberConfiguration.ConfluentKafkaSubscriberConfiguration(Bielu.Wolverine.Kafka.Confluent.ConfluentKafkaTopic! endpoint) -> void
+Bielu.Wolverine.Kafka.Confluent.ConfluentKafkaSubscriberConfiguration.Partitions(int numberOfPartitions, short? replicationFactor = null) -> Bielu.Wolverine.Kafka.Confluent.ConfluentKafkaSubscriberConfiguration!
+Bielu.Wolverine.Kafka.Confluent.ConfluentKafkaTopic
+Bielu.Wolverine.Kafka.Confluent.ConfluentKafkaTopic.CheckAsync() -> System.Threading.Tasks.ValueTask<bool>
+Bielu.Wolverine.Kafka.Confluent.ConfluentKafkaTopic.ConfluentKafkaTopic(Bielu.Wolverine.Kafka.Confluent.ConfluentKafkaTransport! parent, string! topicName, Wolverine.Configuration.EndpointRole role) -> void
+Bielu.Wolverine.Kafka.Confluent.ConfluentKafkaTopic.ConsumerConfig.get -> System.Collections.Generic.Dictionary<string!, object?>!
+Bielu.Wolverine.Kafka.Confluent.ConfluentKafkaTopic.IsExternallyOwned.get -> bool
+Bielu.Wolverine.Kafka.Confluent.ConfluentKafkaTopic.IsExternallyOwned.set -> void
+Bielu.Wolverine.Kafka.Confluent.ConfluentKafkaTopic.NumberOfPartitions.get -> int?
+Bielu.Wolverine.Kafka.Confluent.ConfluentKafkaTopic.NumberOfPartitions.set -> void
+Bielu.Wolverine.Kafka.Confluent.ConfluentKafkaTopic.Parent.get -> Bielu.Wolverine.Kafka.Confluent.ConfluentKafkaTransport!
+Bielu.Wolverine.Kafka.Confluent.ConfluentKafkaTopic.PollTimeout.get -> System.TimeSpan
+Bielu.Wolverine.Kafka.Confluent.ConfluentKafkaTopic.PollTimeout.set -> void
+Bielu.Wolverine.Kafka.Confluent.ConfluentKafkaTopic.ReplicationFactor.get -> short?
+Bielu.Wolverine.Kafka.Confluent.ConfluentKafkaTopic.ReplicationFactor.set -> void
+Bielu.Wolverine.Kafka.Confluent.ConfluentKafkaTopic.SetupAsync(Microsoft.Extensions.Logging.ILogger! logger) -> System.Threading.Tasks.ValueTask
+Bielu.Wolverine.Kafka.Confluent.ConfluentKafkaTopic.TeardownAsync(Microsoft.Extensions.Logging.ILogger! logger) -> System.Threading.Tasks.ValueTask
+Bielu.Wolverine.Kafka.Confluent.ConfluentKafkaTopic.TopicName.get -> string!
+Bielu.Wolverine.Kafka.Confluent.ConfluentKafkaTransport
+Bielu.Wolverine.Kafka.Confluent.ConfluentKafkaTransport.AdminConfig.get -> System.Collections.Generic.Dictionary<string!, object?>!
+Bielu.Wolverine.Kafka.Confluent.ConfluentKafkaTransport.BootstrapServers.get -> string?
+Bielu.Wolverine.Kafka.Confluent.ConfluentKafkaTransport.ConfluentKafkaTransport() -> void
+Bielu.Wolverine.Kafka.Confluent.ConfluentKafkaTransport.ConfluentKafkaTransport(string! protocol) -> void
+Bielu.Wolverine.Kafka.Confluent.ConfluentKafkaTransport.ConsumerConfig.get -> System.Collections.Generic.Dictionary<string!, object?>!
+Bielu.Wolverine.Kafka.Confluent.ConfluentKafkaTransport.DisposeAsync() -> System.Threading.Tasks.ValueTask
+Bielu.Wolverine.Kafka.Confluent.ConfluentKafkaTransport.ProducerConfig.get -> System.Collections.Generic.Dictionary<string!, object?>!
+Bielu.Wolverine.Kafka.Confluent.ConfluentKafkaTransport.Topic(string! topicName) -> Bielu.Wolverine.Kafka.Confluent.ConfluentKafkaTopic!
+Bielu.Wolverine.Kafka.Confluent.ConfluentKafkaTransport.Topics.get -> System.Collections.Generic.IEnumerable<Bielu.Wolverine.Kafka.Confluent.ConfluentKafkaTopic!>!
+Bielu.Wolverine.Kafka.Confluent.ConfluentKafkaTransportExpression
+Bielu.Wolverine.Kafka.Confluent.ConfluentKafkaTransportExpression.ConfigureAdmin(System.Action<System.Collections.Generic.IDictionary<string!, object?>!>! configure) -> Bielu.Wolverine.Kafka.Confluent.ConfluentKafkaTransportExpression!
+Bielu.Wolverine.Kafka.Confluent.ConfluentKafkaTransportExpression.ConfigureClient(System.Action<System.Collections.Generic.IDictionary<string!, object?>!>! configure) -> Bielu.Wolverine.Kafka.Confluent.ConfluentKafkaTransportExpression!
+Bielu.Wolverine.Kafka.Confluent.ConfluentKafkaTransportExpression.ConfigureConsumers(System.Action<System.Collections.Generic.IDictionary<string!, object?>!>! configure) -> Bielu.Wolverine.Kafka.Confluent.ConfluentKafkaTransportExpression!
+Bielu.Wolverine.Kafka.Confluent.ConfluentKafkaTransportExpression.ConfigureProducers(System.Action<System.Collections.Generic.IDictionary<string!, object?>!>! configure) -> Bielu.Wolverine.Kafka.Confluent.ConfluentKafkaTransportExpression!
+Bielu.Wolverine.Kafka.Confluent.ConfluentKafkaTransportExpression.ConfluentKafkaTransportExpression(Bielu.Wolverine.Kafka.Confluent.ConfluentKafkaTransport! transport, Wolverine.WolverineOptions! options) -> void
+Bielu.Wolverine.Kafka.Confluent.ConfluentKafkaTransportExtensions
+Bielu.Wolverine.Kafka.Confluent.IConfluentKafkaEnvelopeMapper
+const Bielu.Wolverine.Kafka.Confluent.ConfluentKafkaConfigKeys.AutoOffsetReset = "auto.offset.reset" -> string!
+const Bielu.Wolverine.Kafka.Confluent.ConfluentKafkaConfigKeys.BootstrapServers = "bootstrap.servers" -> string!
+const Bielu.Wolverine.Kafka.Confluent.ConfluentKafkaConfigKeys.ClientId = "client.id" -> string!
+const Bielu.Wolverine.Kafka.Confluent.ConfluentKafkaConfigKeys.EnableAutoCommit = "enable.auto.commit" -> string!
+const Bielu.Wolverine.Kafka.Confluent.ConfluentKafkaConfigKeys.GroupId = "group.id" -> string!
+const Bielu.Wolverine.Kafka.Confluent.ConfluentKafkaConfigKeys.GroupProtocol = "group.protocol" -> string!
+const Bielu.Wolverine.Kafka.Confluent.ConfluentKafkaTransport.DefaultProtocol = "kafka-confluent" -> string!
+const Bielu.Wolverine.Kafka.Confluent.ConfluentKafkaTransport.WolverineTopicsName = "wolverine.topics" -> string!
+override Bielu.Wolverine.Kafka.Confluent.ConfluentKafkaEnvelopeMapper.tryReadIncomingHeader(Confluent.Kafka.Consumer.ConsumerRecord<string!, byte[]!>! incoming, string! key, out string? value) -> bool
+override Bielu.Wolverine.Kafka.Confluent.ConfluentKafkaEnvelopeMapper.writeIncomingHeaders(Confluent.Kafka.Consumer.ConsumerRecord<string!, byte[]!>! incoming, Wolverine.Envelope! envelope) -> void
+override Bielu.Wolverine.Kafka.Confluent.ConfluentKafkaEnvelopeMapper.writeOutgoingHeader(Bielu.Wolverine.Kafka.Confluent.ConfluentKafkaOutgoingRecord! outgoing, string! key, string! value) -> void
+override Bielu.Wolverine.Kafka.Confluent.ConfluentKafkaTopic.AutoStartSendingAgent() -> bool
+override Bielu.Wolverine.Kafka.Confluent.ConfluentKafkaTopic.BuildListenerAsync(Wolverine.Runtime.IWolverineRuntime! runtime, Wolverine.Transports.IReceiver! receiver) -> System.Threading.Tasks.ValueTask<Wolverine.Transports.IListener!>
+override Bielu.Wolverine.Kafka.Confluent.ConfluentKafkaTopic.buildMapper(Wolverine.Runtime.IWolverineRuntime! runtime) -> Bielu.Wolverine.Kafka.Confluent.ConfluentKafkaEnvelopeMapper!
+override Bielu.Wolverine.Kafka.Confluent.ConfluentKafkaTopic.CreateSender(Wolverine.Runtime.IWolverineRuntime! runtime) -> Wolverine.Transports.Sending.ISender!
+override Bielu.Wolverine.Kafka.Confluent.ConfluentKafkaTopic.InitializeAsync(Microsoft.Extensions.Logging.ILogger! logger) -> System.Threading.Tasks.ValueTask
+override Bielu.Wolverine.Kafka.Confluent.ConfluentKafkaTransport.ConnectAsync(Wolverine.Runtime.IWolverineRuntime! runtime) -> System.Threading.Tasks.ValueTask
+override Bielu.Wolverine.Kafka.Confluent.ConfluentKafkaTransport.DescribeEndpoint() -> string?
+override Bielu.Wolverine.Kafka.Confluent.ConfluentKafkaTransport.DiagnosticColumns() -> System.Collections.Generic.IEnumerable<Wolverine.Transports.PropertyColumn!>!
+override Bielu.Wolverine.Kafka.Confluent.ConfluentKafkaTransport.endpoints() -> System.Collections.Generic.IEnumerable<Bielu.Wolverine.Kafka.Confluent.ConfluentKafkaTopic!>!
+override Bielu.Wolverine.Kafka.Confluent.ConfluentKafkaTransport.findEndpointByUri(System.Uri! uri) -> Bielu.Wolverine.Kafka.Confluent.ConfluentKafkaTopic!
+override Bielu.Wolverine.Kafka.Confluent.ConfluentKafkaTransport.ResourceUri.get -> System.Uri!
+override Bielu.Wolverine.Kafka.Confluent.ConfluentKafkaTransport.tryBuildSystemEndpoints(Wolverine.Runtime.IWolverineRuntime! runtime) -> void
+override Bielu.Wolverine.Kafka.Confluent.ConfluentKafkaTransportExpression.createListenerExpression(Bielu.Wolverine.Kafka.Confluent.ConfluentKafkaTopic! listenerEndpoint) -> Bielu.Wolverine.Kafka.Confluent.ConfluentKafkaListenerConfiguration!
+override Bielu.Wolverine.Kafka.Confluent.ConfluentKafkaTransportExpression.createSubscriberExpression(Bielu.Wolverine.Kafka.Confluent.ConfluentKafkaTopic! subscriberEndpoint) -> Bielu.Wolverine.Kafka.Confluent.ConfluentKafkaSubscriberConfiguration!
+static Bielu.Wolverine.Kafka.Confluent.ConfluentKafkaTopic.TopicNameForUri(System.Uri! uri) -> string!
+static Bielu.Wolverine.Kafka.Confluent.ConfluentKafkaTransportExtensions.ListenToConfluentKafkaTopic(this Wolverine.WolverineOptions! options, string! topicName) -> Bielu.Wolverine.Kafka.Confluent.ConfluentKafkaListenerConfiguration!
+static Bielu.Wolverine.Kafka.Confluent.ConfluentKafkaTransportExtensions.ToConfluentKafkaTopic(this Wolverine.Configuration.IPublishToExpression! publishing, string! topicName) -> Bielu.Wolverine.Kafka.Confluent.ConfluentKafkaSubscriberConfiguration!
+static Bielu.Wolverine.Kafka.Confluent.ConfluentKafkaTransportExtensions.UseConfluentKafka(this Wolverine.WolverineOptions! options, string! bootstrapServers) -> Bielu.Wolverine.Kafka.Confluent.ConfluentKafkaTransportExpression!

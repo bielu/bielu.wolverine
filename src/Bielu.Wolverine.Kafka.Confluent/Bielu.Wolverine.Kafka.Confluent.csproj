@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <Description>Kafka transport for Wolverine built on the Confluent.Kafka 4.4 .NET client (preview)</Description>
+    <PackageId>Bielu.Wolverine.Kafka.Confluent</PackageId>
+    <PackageTags>wolverine;kafka;confluent;messaging;transport</PackageTags>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="WolverineFx" />
+    <PackageReference Include="Confluent.Kafka" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Bielu.Wolverine.Kafka.Confluent.Tests" />
+  </ItemGroup>
+
+</Project>

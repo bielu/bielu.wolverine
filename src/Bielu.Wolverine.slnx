@@ -1,0 +1,10 @@
+<Solution>
+  <Project Path="Bielu.Wolverine.Aspire.Hosting.Kafka/Bielu.Wolverine.Aspire.Hosting.Kafka.csproj" />
+  <Project Path="Bielu.Wolverine.Examples.AppHost/Bielu.Wolverine.Examples.AppHost.csproj" />
+  <Project Path="Bielu.Wolverine.Examples.Kafka.Confluent/Bielu.Wolverine.Examples.Kafka.Confluent.csproj" />
+  <Project Path="Bielu.Wolverine.Examples.ServiceDefaults/Bielu.Wolverine.Examples.ServiceDefaults.csproj" />
+  <Project Path="Bielu.Wolverine.Examples.Tests/Bielu.Wolverine.Examples.Tests.csproj" />
+  <Project Path="Bielu.Wolverine.Kafka.Confluent.Tests.AppHost/Bielu.Wolverine.Kafka.Confluent.Tests.AppHost.csproj" />
+  <Project Path="Bielu.Wolverine.Kafka.Confluent.Tests/Bielu.Wolverine.Kafka.Confluent.Tests.csproj" />
+  <Project Path="Bielu.Wolverine.Kafka.Confluent/Bielu.Wolverine.Kafka.Confluent.csproj" />
+</Solution>
