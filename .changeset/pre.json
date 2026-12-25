@@ -4,5 +4,9 @@
   "initialVersions": {
     "bielu-wolverine": "0.0.0"
   },
-  "changesets": []
+  "changesets": [
+    "ci-lockfile-and-aspire-setup",
+    "kafka-confluent-poc",
+    "wolverine-7-stable"
+  ]
 }

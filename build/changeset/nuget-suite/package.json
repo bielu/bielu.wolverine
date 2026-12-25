@@ -1,6 +1,6 @@
 {
   "name": "bielu-wolverine",
-  "version": "0.0.0",
+  "version": "0.1.0-beta.0",
   "private": true,
   "description": "Placeholder package representing the shared version of every Bielu.Wolverine NuGet package. Bump this in a changeset for any NuGet change; scripts/apply-nuget-version.mjs projects its version onto version.props. Not published anywhere. Held at 0.0.0 until the first stable release: until then every published package is a 0.1.0-beta.* prerelease. After that it tracks version.props normally."
 }
