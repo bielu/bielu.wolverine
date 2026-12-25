@@ -4,7 +4,10 @@
   <Project Path="Bielu.Wolverine.Examples.Kafka.Confluent/Bielu.Wolverine.Examples.Kafka.Confluent.csproj" />
   <Project Path="Bielu.Wolverine.Examples.ServiceDefaults/Bielu.Wolverine.Examples.ServiceDefaults.csproj" />
   <Project Path="Bielu.Wolverine.Examples.Tests/Bielu.Wolverine.Examples.Tests.csproj" />
-  <Project Path="Bielu.Wolverine.Kafka.Confluent.Tests.AppHost/Bielu.Wolverine.Kafka.Confluent.Tests.AppHost.csproj" />
+  <!-- AppHosts build one after another: on a clean machine each sets up the Aspire CLI, and two at once collide (ASPIRE009) -->
+  <Project Path="Bielu.Wolverine.Kafka.Confluent.Tests.AppHost/Bielu.Wolverine.Kafka.Confluent.Tests.AppHost.csproj">
+    <BuildDependency Project="Bielu.Wolverine.Examples.AppHost/Bielu.Wolverine.Examples.AppHost.csproj" />
+  </Project>
   <Project Path="Bielu.Wolverine.Kafka.Confluent.Tests/Bielu.Wolverine.Kafka.Confluent.Tests.csproj" />
   <Project Path="Bielu.Wolverine.Kafka.Confluent/Bielu.Wolverine.Kafka.Confluent.csproj" />
 </Solution>
