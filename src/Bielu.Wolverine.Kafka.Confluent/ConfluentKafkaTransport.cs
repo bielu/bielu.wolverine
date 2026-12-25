@@ -95,7 +95,12 @@ public class ConfluentKafkaTransport : BrokerTransport<ConfluentKafkaTopic>, IAs
 
         var topics = Topic(WolverineTopicsName);
         topics.RoutingType = RoutingMode.ByTopic;
-        topics.OutgoingRules.Add(new TopicRoutingRule());
+
+        // Runs once per initialization, and there are two when resource setup runs before the host starts
+        if (!topics.OutgoingRules.OfType<TopicRoutingRule>().Any())
+        {
+            topics.OutgoingRules.Add(new TopicRoutingRule());
+        }
     }
 
     /// <summary>

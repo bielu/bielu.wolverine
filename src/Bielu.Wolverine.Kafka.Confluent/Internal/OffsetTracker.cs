@@ -35,9 +35,10 @@ internal sealed class OffsetTracker
     }
 
     /// <summary>
-    /// Offsets that moved since the last call, limited to the partitions this consumer still owns.
+    /// Offsets that moved since the last commit, limited to the partitions this consumer still owns. They are offered
+    /// again until <see cref="MarkCommitted" /> says the commit went through.
     /// </summary>
-    public Dictionary<TopicPartition, OffsetAndMetadata> TakeCommittable(IReadOnlyCollection<TopicPartition> owned)
+    public Dictionary<TopicPartition, OffsetAndMetadata> GetCommittable(IReadOnlyCollection<TopicPartition> owned)
     {
         var result = new Dictionary<TopicPartition, OffsetAndMetadata>();
         lock (_lock)
@@ -49,12 +50,25 @@ internal sealed class OffsetTracker
                 var next = state.InFlight.Count > 0 ? state.InFlight.Min : state.Highest + 1;
                 if (next <= state.Committed) continue;
 
-                state.Committed = next;
                 result[partition] = new OffsetAndMetadata(next);
             }
         }
 
         return result;
+    }
+
+    public void MarkCommitted(IReadOnlyDictionary<TopicPartition, OffsetAndMetadata> offsets)
+    {
+        lock (_lock)
+        {
+            foreach (var (partition, offset) in offsets)
+            {
+                if (_partitions.TryGetValue(partition, out var state))
+                {
+                    state.Committed = offset.Offset();
+                }
+            }
+        }
     }
 
     /// <summary>

@@ -1,6 +1,7 @@
 # Contributing to Bielu.Wolverine
 
-Thank you for your interest in contributing! Agents and humans alike should also read [AGENTS.md](./AGENTS.md),
+Thank you for your interest in contributing! Report security issues privately, as [SECURITY.md](./SECURITY.md)
+describes. Agents and humans alike should also read [AGENTS.md](./AGENTS.md),
 which lists the conventions this repository follows.
 
 ## Prerequisites
@@ -45,4 +46,7 @@ Versions are driven by changesets. All NuGet packages in this repository share o
 - **Pushes to `main` while changesets are pending**: packages are published as `<pending-version>-beta.<timestamp>`
   prereleases.
 - **Merging the "Version Packages" PR**: packages are published at the version in `version.props`, and a matching
-  `vX.Y.Z` GitHub Release is created from [`CHANGELOG.md`](./CHANGELOG.md).
+  GitHub Release is created from [`CHANGELOG.md`](./CHANGELOG.md).
+
+Every release is a prerelease for now: the repository is in changesets pre mode, so merging that PR publishes
+`0.1.0-beta.N`. See [`.changeset/README.md`](./.changeset/README.md#pre-mode) for when to leave it.

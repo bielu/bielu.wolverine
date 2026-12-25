@@ -28,9 +28,16 @@ Chore-only PRs (CI, formatting, tests) can record an empty changeset:
 npx changeset add --empty
 ```
 
+## Pre mode
+
+The repository is in changesets **pre mode** with the `beta` tag (`.changeset/pre.json`), so merging the
+"Version Packages" PR publishes `0.1.0-beta.N`, not a stable version. It stays there while the package depends on a
+prerelease of Confluent.Kafka. Run `npx changeset pre exit` only once Confluent.Kafka 4.4 is final and the package is
+ready for a stable release.
+
 ## How the NuGet version is applied
 
 Changesets is npm-native, so the NuGet suite is represented by a private placeholder package,
 `bielu-wolverine` (in `build/changeset/nuget-suite`). After `changeset version` runs,
 `scripts/apply-nuget-version.mjs` copies that package's new version into `version.props`
-`<VersionPrefix>` and splices its generated changelog section into the root `CHANGELOG.md`.
+`<VersionPrefix>` and `<VersionSuffix>`, and splices its generated changelog section into the root `CHANGELOG.md`.
