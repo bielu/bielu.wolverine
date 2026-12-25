@@ -16,7 +16,6 @@
     <PropertyGroup>
         <Authors>bielu</Authors>
         <PackageOutputPath>$(MSBuildProjectDirectory)/../../dist</PackageOutputPath>
-        <PackageReadmeFile>README.md</PackageReadmeFile>
         <PackageIcon>icon.png</PackageIcon>
         <!-- Applies to every shipping package: a published NuGet version is immutable, so a package
              without a license can never be corrected. -->
@@ -48,9 +47,22 @@
     </PropertyGroup>
 
     <ItemGroup>
-        <None Include="$(MSBuildThisFileDirectory)../README.md" Pack="true" PackagePath="/" Visible="false" />
         <!-- Rendered at 512px from icon.svg next to it. -->
         <None Include="$(MSBuildThisFileDirectory)../assets/icon.png" Pack="true" PackagePath="/" Visible="false" />
+    </ItemGroup>
+
+    <!--
+      Each package ships its own PACKAGE.md as its nuget.org page. The fallback to the root README keeps a new
+      project packable before someone writes one.
+    -->
+    <PropertyGroup>
+        <PackageReadmeFile>README.md</PackageReadmeFile>
+        <PackageReadmeFile Condition="Exists('$(MSBuildProjectDirectory)/PACKAGE.md')">PACKAGE.md</PackageReadmeFile>
+        <PackageReadmeSource>$(MSBuildThisFileDirectory)../README.md</PackageReadmeSource>
+        <PackageReadmeSource Condition="'$(PackageReadmeFile)' == 'PACKAGE.md'">$(MSBuildProjectDirectory)/PACKAGE.md</PackageReadmeSource>
+    </PropertyGroup>
+    <ItemGroup>
+        <None Include="$(PackageReadmeSource)" Pack="true" PackagePath="/" Visible="false" />
     </ItemGroup>
 
     <ItemGroup>

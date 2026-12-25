@@ -18,7 +18,7 @@ public sealed class OffsetTrackerTests
         tracker.Complete("orders", 0, 11);
         tracker.Complete("orders", 0, 12);
 
-        tracker.TakeCommittable([_partition])[_partition].Offset().ShouldBe(10);
+        tracker.GetCommittable([_partition])[_partition].Offset().ShouldBe(10);
     }
 
     [Fact]
@@ -30,7 +30,7 @@ public sealed class OffsetTrackerTests
         tracker.Complete("orders", 0, 10);
         tracker.Complete("orders", 0, 11);
 
-        tracker.TakeCommittable([_partition])[_partition].Offset().ShouldBe(12);
+        tracker.GetCommittable([_partition])[_partition].Offset().ShouldBe(12);
     }
 
     [Fact]
@@ -39,9 +39,20 @@ public sealed class OffsetTrackerTests
         var tracker = new OffsetTracker();
         tracker.Track("orders", 0, 10);
         tracker.Complete("orders", 0, 10);
-        tracker.TakeCommittable([_partition]);
+        tracker.MarkCommitted(tracker.GetCommittable([_partition]));
 
-        tracker.TakeCommittable([_partition]).ShouldBeEmpty();
+        tracker.GetCommittable([_partition]).ShouldBeEmpty();
+    }
+
+    [Fact]
+    public void CommitThatNeverWentThrough_ShouldOfferTheOffsetAgain()
+    {
+        var tracker = new OffsetTracker();
+        tracker.Track("orders", 0, 10);
+        tracker.Complete("orders", 0, 10);
+        tracker.GetCommittable([_partition]);
+
+        tracker.GetCommittable([_partition])[_partition].Offset().ShouldBe(11);
     }
 
     [Fact]
@@ -53,6 +64,6 @@ public sealed class OffsetTrackerTests
 
         tracker.Retain([]);
 
-        tracker.TakeCommittable([_partition]).ShouldBeEmpty();
+        tracker.GetCommittable([_partition]).ShouldBeEmpty();
     }
 }

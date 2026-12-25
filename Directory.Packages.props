@@ -2,12 +2,15 @@
   <PropertyGroup>
     <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
     <CentralPackageTransitivePinningEnabled>false</CentralPackageTransitivePinningEnabled>
+    <!-- The minimum Wolverine the packages support, and the one they depend on. Override it to test a newer one:
+         dotnet test -p:WolverineFxVersion=... -->
+    <WolverineFxVersion Condition="'$(WolverineFxVersion)' == ''">7.4.3</WolverineFxVersion>
   </PropertyGroup>
   <ItemGroup>
     <!-- Core dependencies -->
-    <PackageVersion Include="WolverineFx" Version="7.0.0-rc.5" />
+    <PackageVersion Include="WolverineFx" Version="$(WolverineFxVersion)" />
     <!-- Compiles handler code at runtime; tests and examples only, libraries never need it -->
-    <PackageVersion Include="WolverineFx.RuntimeCompilation" Version="7.0.0-rc.5" />
+    <PackageVersion Include="WolverineFx.RuntimeCompilation" Version="$(WolverineFxVersion)" />
     <!-- The 4.4 client is a preview: Confluent supports it for evaluation and non-production use only.
          It cannot share a process with Confluent.Kafka 2.x (same package id, different API), which is
          why the Aspire hosts run a plain Kafka container instead of Aspire.Hosting.Kafka. -->
@@ -17,6 +20,9 @@
     <PackageVersion Include="Aspire.Hosting.AppHost" Version="17.0.1" />
     <PackageVersion Include="Aspire.Hosting.Dotnet" Version="17.0.1" />
     <PackageVersion Include="Aspire.Hosting.Testing" Version="17.0.1" />
+    <!-- 18.1.2 is the first release patched for GHSA-r5w3-c3gf-w53h. Aspire.Hosting 17.0.x still depends on 18.1.0 and
+         transitive pinning is off, so the Kafka hosting project references it directly. Drop once Aspire ships it. -->
+    <PackageVersion Include="YamlDotNet" Version="18.1.2" />
     <!-- Examples -->
     <PackageVersion Include="OpenTelemetry.Exporter.OpenTelemetryProtocol" Version="1.21.0" />
     <PackageVersion Include="OpenTelemetry.Extensions.Hosting" Version="1.21.0" />

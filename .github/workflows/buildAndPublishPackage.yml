@@ -113,11 +113,11 @@ jobs:
             echo "changed=true" >> "$GITHUB_OUTPUT"
             exit 0
           fi
-          # Shipped code = anything under src/ (except tests, benchmarks, examples and markdown) plus
-          # the shared build/package inputs. Docs, workflows and .changeset do not change a package.
+          # Shipped code = anything under src/ (except tests, examples and markdown, bar each package's
+          # PACKAGE.md, its nuget.org page) plus the shared build/package inputs. Docs, workflows and .changeset do not change a package.
           CHANGED=$(git diff --name-only "$BEFORE" "$GITHUB_SHA" \
-            | { grep -E '^(src/|Directory\.Packages\.props$|version\.props$|global\.json$|nuget\.config$|README\.md$|assets/icon\.png$)' || true; } \
-            | { grep -vE '^src/[^/]*\.Tests[^/]*/|^src/Bielu\.Wolverine\.(Examples|Aspire)[^/]*/|^src/.*\.md$' || true; })
+            | { grep -E '^(src/|Directory\.Packages\.props$|version\.props$|global\.json$|nuget\.config$|assets/icon\.png$)' || true; } \
+            | { grep -vP '^src/[^/]*\.Tests[^/]*/|^src/Bielu\.Wolverine\.(Examples|Aspire)[^/]*/|^src/.*(?<!/PACKAGE)\.md$' || true; })
           if [ -n "$CHANGED" ]; then
             echo "Shipped-code changes:"; echo "$CHANGED"
             echo "changed=true" >> "$GITHUB_OUTPUT"

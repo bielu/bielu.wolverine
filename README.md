@@ -8,7 +8,7 @@ Community extensions for [Wolverine](https://wolverinefx.net), maintained outsid
 
 > **Proof of concept.** Wolverine 7's own Kafka transport (`WolverineFx.Kafka`) is built on
 > [Dekaf](https://github.com/thomhurst/Dekaf). This package is an alternative for teams that need Confluent's
-> client. It depends on two prereleases: Wolverine `7.0.0-rc.5` and Confluent.Kafka `4.4.0-beta.1`, which
+> client. It needs Wolverine `7.4.3` or newer, and depends on a prerelease, Confluent.Kafka `4.4.0-beta.1`, which
 > Confluent supports for evaluation and non-production use only.
 
 ## Bielu.Wolverine.Kafka.Confluent
@@ -51,19 +51,29 @@ Endpoint URIs use the `kafka-confluent://topic/<name>` scheme, which keeps them 
   an unfinished record
 - Topic provisioning (`AutoProvision()`, setup, check, teardown) and externally owned topics
 - Per-listener consumer groups and consumer settings
+- Receive loop health, reported to Wolverine per listener, including a loop Kafka refuses permission to read
 
 ### Not there yet
 
 - Native dead letter topics, retry topics, topic replay, multi-tenant brokers and sharded topics, which
   `WolverineFx.Kafka` has
+- Its broker health check, waiting for running handlers before a rebalance takes their partition away, and rebuilding
+  a listener whose consumer has failed for good
+- A reply topic per node. `InvokeAsync<T>()` over this transport is answered on one of the application's own Kafka
+  listeners (mark it with `UseForReplies()`), which only works reliably with a single node, and fails at once when
+  there is none
 - Two Wolverine behaviours that only Wolverine's own transports can opt into, because the interfaces are
   internal: a buffered listener pausing in place under back pressure (`IPausesForBackPressure`) and settling
-  records after handling (`ISettlesAfterHandlingListener`). Wolverine stops and restarts the listener instead.
+  records after handling (`ISettlesAfterHandlingListener`). Wolverine stops and restarts the listener instead, so
+  records still queued in memory at that point are fetched, and can be handled, a second time.
 - Anything Confluent.Kafka 4.4 does not have yet: SASL other than PLAIN, Schema Registry, a log handler API (the
   client logs to stderr through `RUST_LOG`), and musl/Alpine images. Consumers need Kafka 4.0+ (or Confluent
   Platform 8.0+ / Confluent Cloud), because 4.4 only supports the KIP-848 consumer group protocol.
-- Confluent.Kafka 4.4 cannot share a process with Confluent.Kafka 2.x. That rules out `Aspire.Hosting.Kafka`
-  and `AspNetCore.HealthChecks.Kafka` in the same application, among others.
+- Confluent.Kafka 4.4 cannot share a process with Confluent.Kafka 2.x. That rules out `Aspire.Hosting.Kafka`,
+  `AspNetCore.HealthChecks.Kafka` and `Bielu.AspNetCore.AsyncApi.Scalar.Broker.Kafka` in the same application, among
+  others.
+- `Bielu.AspNetCore.AsyncApi.Wolverine` adds its Kafka channel binding only to `kafka://` endpoints, so topics of
+  this transport are documented without one.
 
 ## Repository layout
 
@@ -99,6 +109,11 @@ dotnet test src/Bielu.Wolverine.slnx
 
 The integration tests and the example need a container runtime. With Podman instead of Docker, set
 `DOTNET_ASPIRE_CONTAINER_RUNTIME=podman`.
+
+## The bielu ecosystem
+
+This repository follows the conventions of the other bielu packages, listed at
+[packages.bielu.pl](https://packages.bielu.pl).
 
 ## License
 

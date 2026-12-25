@@ -88,7 +88,8 @@ public class ConfluentKafkaTopic
         EnvelopeMapper ??= BuildMapper(runtime);
 
         return await ConfluentKafkaListener.StartAsync(this, receiver,
-            runtime.LoggerFactory.CreateLogger<ConfluentKafkaListener>(), runtime.Cancellation).ConfigureAwait(false);
+            runtime.LoggerFactory.CreateLogger<ConfluentKafkaListener>(), runtime.DurabilitySettings.DrainTimeout,
+            runtime.Cancellation).ConfigureAwait(false);
     }
 
     protected override ISender CreateSender(IWolverineRuntime runtime)

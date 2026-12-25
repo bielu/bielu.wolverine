@@ -27,6 +27,9 @@ The solution is `src/Bielu.Wolverine.slnx`. Everything, tests and examples inclu
 - **Target framework:** `net10.0`, C# 14, set once in [`src/Directory.Build.props`](./src/Directory.Build.props).
 - **Central package management:** all versions live in `Directory.Packages.props`; reference packages with no `Version`.
 - **Version** is centralized in [`version.props`](./version.props) and written by the release tooling. Never edit it by hand.
+- **Wolverine version:** `WolverineFxVersion` in `Directory.Packages.props` is the minimum supported Wolverine and the
+  one the packages depend on. Try a newer one with `dotnet test -p:WolverineFxVersion=<version>`.
+- **Package page:** each packable project has a `PACKAGE.md`, packed as its nuget.org readme.
 - **Public API tracking:** `PublicAPI.Shipped.txt` / `PublicAPI.Unshipped.txt` next to a packable project. A public
   change that is not recorded fails the build (RS0016/RS0017).
 - **Analyzers:** `Bielu.StaticCode.Analyzers` applies to every project (primary constructors, `ConfigureAwait(false)`,
@@ -44,7 +47,8 @@ The solution is `src/Bielu.Wolverine.slnx`. Everything, tests and examples inclu
 - **SOLID**: one responsibility per type; the listener owns its consumer, the tracker owns offset bookkeeping.
 - **DRY**: reuse `ConfluentKafkaRecords` for record/envelope conversion rather than mapping inline.
 - **KISS**: prefer the simplest behaviour that keeps at-least-once delivery correct.
-- **Consumer threading:** the 4.4 consumer allows one caller at a time. Every consumer call happens on the receive loop.
+- **Consumer threading:** the 4.4 consumer allows one caller at a time. Every consumer call happens on the receive loop
+  (Wolverine's `BackgroundReceiveLoop`), and closing waits for that loop to end.
 
 ## Code coverage
 
@@ -74,11 +78,14 @@ Releases are driven by [changesets](https://github.com/changesets/changesets) (s
 Every PR that changes a package adds a changeset bumping `bielu-wolverine` (`npx changeset`); chore-only PRs use
 `npx changeset add --empty`.
 
+The repository is in changesets pre mode (`beta`) and publishes prereleases only, until Confluent.Kafka 4.4 is final.
+Do not run `npx changeset pre exit` unless asked to release a stable version.
+
 ## Before opening a PR
 
 1. `dotnet build` succeeds with no new warnings.
 2. `dotnet test` passes.
 3. `dotnet format --verify-no-changes src/Bielu.Wolverine.slnx` reports nothing.
 4. A changeset is included.
-5. `PublicAPI.Unshipped.txt` and the README are updated when the public surface changes.
+5. `PublicAPI.Unshipped.txt`, `PACKAGE.md` and the README are updated when the public surface changes.
 6. Target the `main` branch.

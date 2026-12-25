@@ -1,5 +1,8 @@
-﻿using Microsoft.Extensions.Hosting;
+﻿using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Hosting;
 using Wolverine;
+using Wolverine.Runtime;
+using Wolverine.Runtime.Routing;
 using Wolverine.Tracking;
 
 namespace Bielu.Wolverine.Kafka.Confluent.Tests;
@@ -48,6 +51,35 @@ public sealed class SendAndReceiveTests(KafkaFixture kafka)
         received.Message.ShouldBe(message);
         received.Headers["tenant-region"].ShouldBe("eu-west");
         received.PartitionKey.ShouldBe("customer-1");
+        await host.StopAsync();
+    }
+
+    [Fact]
+    public async Task RequestReplyWithoutAListener_ShouldFailAtOnce()
+    {
+        var topic = KafkaFixture.UniqueTopic("request");
+        using var host = await kafka.StartHostAsync(opts =>
+            opts.PublishMessage<OrderPlaced>().ToConfluentKafkaTopic(topic).SendInline());
+
+        var request = host.MessageBus().InvokeAsync<string>(new OrderPlaced(Guid.NewGuid(), "request"),
+            timeout: _timeout);
+
+        var exception = await Should.ThrowAsync<InvalidOperationException>(() => request);
+        exception.Message.ShouldContain("needs a reply endpoint");
+        await host.StopAsync();
+    }
+
+    [Fact]
+    public async Task ResourceSetupBeforeStart_ShouldAddTheTopicRoutingRuleOnce()
+    {
+        using var host = await kafka.StartHostAsync(_ => { });
+        var runtime = host.Services.GetRequiredService<IWolverineRuntime>();
+        var transport = runtime.Options.Transports.GetOrCreate<ConfluentKafkaTransport>();
+
+        await transport.InitializeAsync(runtime);
+
+        transport.Topic(ConfluentKafkaTransport.WolverineTopicsName).OutgoingRules.OfType<TopicRoutingRule>()
+            .ShouldHaveSingleItem();
         await host.StopAsync();
     }
 
